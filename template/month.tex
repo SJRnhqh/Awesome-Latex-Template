@@ -1,0 +1,141 @@
+\documentclass{article}
+
+% -------------------------------
+% 中文与排版支持（推荐使用 ctex）
+% -------------------------------
+\usepackage{ctex}        % 自动支持中文、中文日期、字体
+\usepackage{fancyhdr}    % 页眉页脚
+\usepackage{graphicx}    % 插入图片
+\usepackage[export]{adjustbox} % 支持 valign=c 垂直居中
+\usepackage{geometry}    % 调整页边距
+\usepackage{fontawesome5}
+\usepackage{xcolor}
+\usepackage[hyphens]{url} % 允许在连字符处换行
+
+% -------------------------------
+% 页面布局设置
+% -------------------------------
+\geometry{
+    a4paper,
+    margin=1in,           % 左右边距
+    top=2.5cm,            % 顶部到正文距离
+    headheight=60pt,     % 页眉高度（适当增加以避免重叠）
+    headsep=1.0cm,        % 页眉与正文间距
+    includehead           % 计算页边距时包含页眉
+}
+
+% -------------------------------
+% 页眉页脚设置
+% -------------------------------
+\pagestyle{fancy}
+\fancyhf{} % 清空默认
+
+% 页眉左侧：logo + 标题（推荐布局）
+\fancyhead[L]{%
+    \raisebox{0.8\height}{% 相对图片自身高度下移，使其垂直居中于页眉
+    \includegraphics[height=2cm, valign=c]{images/SII-LOGO.jpg}%
+    \hspace{0.5em}% 两个 logo 之间的间距
+    \includegraphics[height=2cm, valign=c]{images/Fudan.png}%
+    }%
+}
+
+% 页眉右侧：模版版本号 + 彩色图标
+\fancyhead[R]{%
+\textcolor{PrimaryColor}{version-0.1.1}%
+\hspace{0.3em}% 间距：0.3em 适中，不松不紧
+\textcolor{SecondaryColor}{\faFile*[regular]}%
+}
+
+% 页脚居中：页码
+\fancyfoot[C]{第 \thepage 页}
+
+% 页眉下划线（细线）
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+% -------------------------------
+% 标题设置（可选）
+% -------------------------------
+\title{\textbf{Your Monthly Report Title}}
+\author{Your Name}
+\date{}
+% 格式化标题与图标
+\newcommand{\iconsection}[2]{%
+    \section*{\textcolor{PrimaryColor}{#1\hspace{0.4em}\raisebox{-0.2ex}{#2}}}%
+}
+% 学术冷静色系
+\definecolor{PrimaryColor}{HTML}{1f3c88}    % 深蓝 - 主色（标题、图标）
+\definecolor{SecondaryColor}{HTML}{5b7f9a}  % 灰蓝 - 次要色（下划线）
+\definecolor{LightBg}{HTML}{f8f9fa}         % 极浅灰 - 背景（可选）
+% -------------------------------
+% 正文开始
+% -------------------------------
+\begin{document}
+
+% 标题与作者（居中）
+% 标题与作者（居中 + 浅色背景）
+\begin{center}
+    \colorbox{LightBg}{%
+    \begin{minipage}{0.9\textwidth}
+        \centering
+        \LARGE \textbf{\textcolor{PrimaryColor}{Your Monthly Report Title}} \\[0.5em]
+        \large Your Name \\[0.5em]
+        \normalsize \today
+    \end{minipage}%
+    }
+\end{center}
+
+% -------------------------------
+% 彩色分隔线（灰蓝色）
+% -------------------------------
+\vspace{0.2em}
+\noindent\makebox[\linewidth]{\textcolor{SecondaryColor}{\rule{\textwidth}{0.8pt}}}
+
+% ==============================
+% 正文内容（五个部分 + 参考文献）
+% ==============================
+
+\iconsection{一、工作概览}{\faBriefcase}
+\begin{itemize}
+    %\item 工作概览（根据不同的项目来分块叙述）
+    \item Your Work Overview
+\end{itemize}
+
+\iconsection{二、问题分析}{\faSearch}
+\begin{itemize}
+    %\item 问题分析（根据具体的问题来探讨）
+    \item Your Problem Analysis
+\end{itemize}
+
+\iconsection{三、学习启发}{\faFlask}
+\begin{itemize}
+    %\item 学习启发（书、文献、技术、课程）
+    \item Your Learning Insights
+\end{itemize}
+
+\iconsection{四、后续规划}{\faCalendarCheck[regular]}
+\begin{itemize}
+    %\item 后续规划（科研项目进度预期与规划）
+    \item Your Future Planning
+\end{itemize}
+
+\iconsection{五、待决事项}{\faQuestionCircle[regular]}
+\begin{itemize}
+    %\item 待决事项（重要的待决事项，可选）
+    \item Your Pending Matters
+\end{itemize}
+
+% -------------------------------
+% 参考文献（预留位置）
+% -------------------------------
+\vspace{2em}
+\iconsection{参考文献}{\faBook}
+\begin{enumerate}
+    %\item Smith, J. et al. (2023). \emph{Machine Learning in Chemical Synthesis}. Nature Reviews Chemistry.
+    %\item RDKit Documentation. \url{https://www.rdkit.org}
+    % 可在此处添加更多文献
+    \item Your References
+\end{enumerate}
+
+\vfill % 延伸到底部，保持页脚位置美观
+
+\end{document}
